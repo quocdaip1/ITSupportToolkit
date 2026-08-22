@@ -1,0 +1,11 @@
+{
+  "concept": "IPv4 configuration associates addresses, prefixes, routes, and DHCP evidence with a network interface.",
+  "purpose": "Inspect configured addressing before making reachability claims.",
+  "command": "Get-NetIPConfiguration -Detailed -ErrorAction Stop",
+  "importantParameters": "-Detailed requests expanded configuration. -ErrorAction Stop preserves collection failure as evidence.",
+  "expectedResult": "A usable interface normally has an IPv4 address, prefix, and context-appropriate default route.",
+  "failureInterpretation": "Missing, APIPA, or conflicting data changes the next hypothesis but does not alone prove the cause.",
+  "reasoning": "Configured addresses and routes establish what Windows may use; configured does not mean reachable.",
+  "commonMistake": "Renewing DHCP immediately before preserving the original configuration evidence.",
+  "nextConcept": "Subnet membership, route selection, and gateway reachability."
+}

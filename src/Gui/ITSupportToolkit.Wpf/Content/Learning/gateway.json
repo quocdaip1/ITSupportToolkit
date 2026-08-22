@@ -1,0 +1,11 @@
+{
+  "concept": "A default gateway is a router candidate used to reach destinations outside the local subnet.",
+  "purpose": "Compare gateway addressing with the local subnet and collect scoped reachability evidence.",
+  "command": "Test-Connection -ComputerName 192.0.2.1 -Count 3 -ErrorAction Stop",
+  "importantParameters": "-ComputerName selects the documentation-safe target. -Count 3 limits attempts. -ErrorAction Stop preserves errors.",
+  "expectedResult": "Replies provide time-specific ICMP evidence from the target selected by Windows routing.",
+  "failureInterpretation": "No ICMP reply does not prove that the gateway is broken because policy may block ICMP.",
+  "reasoning": "Gateway evidence follows adapter and IP evidence so local prerequisites are available for interpretation.",
+  "commonMistake": "Resetting the network stack after one unanswered ping.",
+  "nextConcept": "Neighbor discovery, routing tables, and path selection."
+}

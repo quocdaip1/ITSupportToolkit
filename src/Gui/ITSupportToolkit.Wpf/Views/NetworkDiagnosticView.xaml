@@ -1,0 +1,283 @@
+<UserControl x:Class="ITSupportToolkit.Wpf.Views.NetworkDiagnosticView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             KeyboardNavigation.TabNavigation="Continue">
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  PanningMode="VerticalOnly">
+        <Grid Margin="26,22,26,28" MaxWidth="1740" HorizontalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Page heading and demonstration toolbar -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MinWidth="360"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="Network Diagnostic" Style="{StaticResource PageTitleStyle}"/>
+                    <TextBlock Text="Structured network evidence across five diagnostic layers"
+                               Style="{StaticResource PageSubtitleStyle}"/>
+                </StackPanel>
+                <Border Grid.Column="1" Style="{StaticResource PanelStyle}" Padding="13" Margin="20,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Demonstration scenario" Style="{StaticResource SectionTitleStyle}"/>
+                        <StackPanel Orientation="Horizontal">
+                            <ComboBox Width="195"
+                                      ItemsSource="{Binding Scenarios}"
+                                      SelectedItem="{Binding SelectedScenario, Mode=TwoWay}"
+                                      AutomationProperties.Name="Demonstration scenario"/>
+                            <Button Content="Load demonstration scenario"
+                                    Command="{Binding LoadScenarioCommand}"
+                                    Margin="9,0,0,0"
+                                    AutomationProperties.Name="Load demonstration scenario"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Persistent mock-data disclosure -->
+            <Border Grid.Row="1" Margin="0,16,0,0"
+                    Background="{StaticResource DemoBannerBrush}"
+                    BorderBrush="{StaticResource DemoBannerBorderBrush}"
+                    BorderThickness="1" CornerRadius="6" Padding="14,11">
+                <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Border Width="30" Height="30" CornerRadius="15" Background="#F2DA8E" VerticalAlignment="Center">
+                        <TextBlock Text="i" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="16" FontWeight="Bold" Foreground="#6F5700"/>
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="11,0,0,0">
+                        <TextBlock Text="DEMONSTRATION DATA" FontSize="11" FontWeight="Bold" Foreground="#705800"/>
+                        <TextBlock Foreground="#705800" Margin="0,2,0,0">
+                            <Run Text="No live diagnostic was executed." FontWeight="SemiBold"/>
+                            <Run Text=" No PowerShell process or network probe is used."/>
+                        </TextBlock>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Run, safety, and conditional guidance -->
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.05*" MinWidth="250"/>
+                    <ColumnDefinition Width="1.15*" MinWidth="270"/>
+                    <ColumnDefinition Width="1.8*" MinWidth="340"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource PanelStyle}" Margin="0,0,10,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Width="34" Height="34" CornerRadius="5" Background="{StaticResource AccentSoftBrush}">
+                            <TextBlock Text="▤" FontSize="17" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="RUN" Style="{StaticResource SectionTitleStyle}"/>
+                            <TextBlock Text="{Binding Run.RunId}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Run.RunId}"/>
+                            <TextBlock Text="{Binding RunTimestamp}" Style="{StaticResource MetadataStyle}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource PanelStyle}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="SAFETY" Style="{StaticResource SectionTitleStyle}"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="125"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Text="Configuration change" Style="{StaticResource MetadataStyle}" Margin="0,0,10,0"/>
+                            <TextBlock Grid.Column="1" Text="{Binding ConfigurationChange}" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Row="1" Text="Traffic generated" Style="{StaticResource MetadataStyle}" Margin="0,6,10,0"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding TrafficGenerated}" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                            <TextBlock Grid.Row="2" Text="Risk" Style="{StaticResource MetadataStyle}" Margin="0,6,10,0"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RiskText}" FontWeight="SemiBold" Margin="0,6,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource PanelStyle}" BorderBrush="#C7B36B">
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="4"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Border Background="{StaticResource AttentionBrush}" CornerRadius="2"/>
+                        <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                            <TextBlock Text="GUIDANCE · CONDITIONAL" Style="{StaticResource SectionTitleStyle}" Foreground="{StaticResource AttentionBrush}"/>
+                            <TextBlock Text="{Binding GuidanceCondition}" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource AttentionBrush}"/>
+                            <TextBlock Text="{Binding GuidanceReason}" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Five ordered diagnostic layers -->
+            <StackPanel Grid.Row="3" Margin="0,15,0,0">
+                <Grid Margin="1,0,1,8">
+                    <TextBlock Text="Diagnostic layers" FontSize="16" FontWeight="SemiBold"/>
+                    <TextBlock Text="Select a layer to review its scoped evidence and interpretation"
+                               HorizontalAlignment="Right" VerticalAlignment="Center"
+                               Style="{StaticResource MetadataStyle}"/>
+                </Grid>
+                <ListBox ItemsSource="{Binding Layers}"
+                         SelectedItem="{Binding SelectedLayer, Mode=TwoWay}"
+                         ItemContainerStyle="{StaticResource LayerCardItemStyle}"
+                         BorderThickness="0" Background="Transparent"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         KeyboardNavigation.DirectionalNavigation="Contained"
+                         AutomationProperties.Name="Diagnostic layers">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid MinHeight="174">
+                                <Grid.RowDefinitions><RowDefinition Height="46"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <Grid Height="42" VerticalAlignment="Top">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Border Width="30" Height="30" CornerRadius="5" Background="#EDF2F6" VerticalAlignment="Top">
+                                        <TextBlock Text="{Binding LayerGlyph}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource SecondaryTextBrush}"/>
+                                    </Border>
+                                    <TextBlock Grid.Column="1" Text="{Binding DisplayName}" FontSize="14" FontWeight="SemiBold" Margin="8,0,0,0" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                </Grid>
+
+                                <StackPanel Grid.Row="1" Margin="0,13,0,0">
+                                    <TextBlock Text="Evidence state" Style="{StaticResource MetadataStyle}" Margin="0,0,0,5"/>
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border" BasedOn="{StaticResource StatusBadgeBorderStyle}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding EvidenceState}" Value="EVIDENCE_CONFIRMED"><Setter Property="Background" Value="{StaticResource PositiveSoftBrush}"/><Setter Property="BorderBrush" Value="#A8D5BF"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding EvidenceState}" Value="PARTIAL_EVIDENCE"><Setter Property="Background" Value="{StaticResource AttentionSoftBrush}"/><Setter Property="BorderBrush" Value="#DEC781"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding EvidenceState}" Value="DISCREPANCY_OBSERVED"><Setter Property="Background" Value="{StaticResource AttentionSoftBrush}"/><Setter Property="BorderBrush" Value="#DEC781"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding EvidenceState}" Value="TESTED_NOT_CONFIRMED"><Setter Property="Background" Value="{StaticResource AttentionSoftBrush}"/><Setter Property="BorderBrush" Value="#DEC781"/></DataTrigger>
+                                                    <DataTrigger Binding="{Binding EvidenceState}" Value="EVIDENCE_UNAVAILABLE"><Setter Property="Background" Value="{StaticResource CriticalSoftBrush}"/><Setter Property="BorderBrush" Value="#E2B5B5"/></DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel Orientation="Horizontal"><TextBlock Text="{Binding EvidenceGlyph}" FontWeight="Bold" Margin="0,0,5,0"/><TextBlock Text="{Binding EvidenceStateLabel}" FontSize="11" FontWeight="SemiBold"/></StackPanel>
+                                    </Border>
+                                    <TextBlock Text="{Binding EvidenceState}" Style="{StaticResource MetadataStyle}" FontFamily="Cascadia Mono, Consolas" Margin="1,5,0,0" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding EvidenceState}"/>
+                                </StackPanel>
+
+                                <Border Grid.Row="2" Height="1" Background="{StaticResource BorderBrush}" Margin="0,12,0,10" VerticalAlignment="Top"/>
+                                <StackPanel Grid.Row="3">
+                                    <TextBlock Text="Execution" Style="{StaticResource MetadataStyle}" Margin="0,0,0,4"/>
+                                    <StackPanel Orientation="Horizontal"><TextBlock Text="{Binding ExecutionGlyph}" FontWeight="Bold" Foreground="{StaticResource SecondaryTextBrush}" Margin="0,0,5,0"/><TextBlock Text="{Binding ExecutionStatusLabel}" FontSize="11" FontWeight="SemiBold"/></StackPanel>
+                                    <TextBlock Text="{Binding ExecutionStatus}" Style="{StaticResource MetadataStyle}" FontFamily="Cascadia Mono, Consolas" Margin="1,3,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </StackPanel>
+
+            <!-- Details and external learning content -->
+            <Grid Grid.Row="4" Margin="0,15,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.9*" MinWidth="600"/>
+                    <ColumnDefinition Width="1*" MinWidth="310"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource PanelStyle}" Margin="0,0,10,0" Padding="18,13,18,18" MinHeight="430">
+                    <TabControl Style="{StaticResource DiagnosticTabControlStyle}">
+                        <TabItem Header="Summary">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <Border Style="{StaticResource InsetSectionStyle}" BorderBrush="#D9C98D" Background="#FFFBEE">
+                                        <StackPanel><TextBlock Text="First meaningful discrepancy" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding DiscrepancyText}"/></StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource InsetSectionStyle}" Margin="0,10,0,0">
+                                        <StackPanel><TextBlock Text="Selected layer summary" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding SelectedLayer.Summary}"/></StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource InsetSectionStyle}" Margin="0,10,0,0">
+                                        <StackPanel><TextBlock Text="Interpretation" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding SelectedLayer.Interpretation}"/></StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource InsetSectionStyle}" BorderBrush="#D9C98D" Margin="0,10,0,0">
+                                        <StackPanel><TextBlock Text="Conditional guidance" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding GuidanceCondition}" Style="{StaticResource MetadataStyle}" FontWeight="SemiBold"/><TextBlock Text="{Binding GuidanceReason}" Margin="0,5,0,0"/></StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <TabItem Header="Evidence">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <Border Style="{StaticResource InsetSectionStyle}">
+                                        <StackPanel><TextBlock Text="Evidence" Style="{StaticResource SectionHeadingStyle}"/><ItemsControl ItemsSource="{Binding SelectedLayer.EvidenceItems}"><ItemsControl.ItemTemplate><DataTemplate><Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="•" Foreground="{StaticResource AccentBrush}" FontWeight="Bold"/><TextBlock Grid.Column="1" Text="{Binding}"/></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource InsetSectionStyle}" Margin="0,10,0,0">
+                                        <StackPanel><TextBlock Text="Missing evidence" Style="{StaticResource SectionHeadingStyle}"/><ItemsControl ItemsSource="{Binding SelectedLayer.MissingEvidenceItems}"><ItemsControl.ItemTemplate><DataTemplate><Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="○" Foreground="{StaticResource AttentionBrush}"/><TextBlock Grid.Column="1" Text="{Binding}"/></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel>
+                                    </Border>
+                                    <Border Style="{StaticResource InsetSectionStyle}" BorderBrush="#E2B5B5" Margin="0,10,0,0">
+                                        <StackPanel><TextBlock Text="Collection errors" Style="{StaticResource SectionHeadingStyle}"/><ItemsControl ItemsSource="{Binding SelectedLayer.CollectionErrors}"><ItemsControl.ItemTemplate><DataTemplate><Grid Margin="0,4"><Grid.ColumnDefinitions><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock Text="!" Foreground="{StaticResource CriticalBrush}" FontWeight="Bold"/><TextBlock Grid.Column="1" Text="{Binding PreservedError}"/></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></StackPanel>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <TabItem Header="Why?">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <Border Style="{StaticResource InsetSectionStyle}"><StackPanel><TextBlock Text="Evidence" Style="{StaticResource SectionHeadingStyle}"/><ItemsControl ItemsSource="{Binding SelectedLayer.EvidenceItems}"/></StackPanel></Border>
+                                    <Grid Margin="0,10,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <Border Style="{StaticResource InsetSectionStyle}" BorderBrush="#A8D5BF" Margin="0,0,5,0"><StackPanel><TextBlock Text="What this proves" Style="{StaticResource SectionHeadingStyle}" Foreground="{StaticResource PositiveBrush}"/><ItemsControl ItemsSource="{Binding SelectedLayer.WhatThisProves}"/></StackPanel></Border>
+                                        <Border Grid.Column="1" Style="{StaticResource InsetSectionStyle}" BorderBrush="#D8B56A" Background="#FFFAED" Margin="5,0,0,0"><StackPanel><TextBlock Text="What this does not prove" Style="{StaticResource SectionHeadingStyle}" Foreground="{StaticResource AttentionBrush}"/><ItemsControl ItemsSource="{Binding SelectedLayer.WhatThisDoesNotProve}"/></StackPanel></Border>
+                                    </Grid>
+                                    <Border Style="{StaticResource InsetSectionStyle}" Margin="0,10,0,0"><StackPanel><TextBlock Text="Next hypotheses" Style="{StaticResource SectionHeadingStyle}"/><ItemsControl ItemsSource="{Binding SelectedLayer.NextHypotheses}"/></StackPanel></Border>
+                                    <Border Style="{StaticResource InsetSectionStyle}" Margin="0,10,0,0"><StackPanel><TextBlock Text="Command · display only" Style="{StaticResource SectionHeadingStyle}"/><TextBox Text="{Binding SelectedCommand, Mode=OneWay}" IsReadOnly="True" Style="{StaticResource ReadOnlyTechnicalTextBoxStyle}" AutomationProperties.Name="Display-only diagnostic command"/></StackPanel></Border>
+                                    <Border Style="{StaticResource InsetSectionStyle}" Margin="0,10,0,0"><StackPanel><TextBlock Text="Safety / risk" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding SafetyText}"/></StackPanel></Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <TabItem Header="Raw">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="Raw evidence is secondary, sanitized technical context." Style="{StaticResource MetadataStyle}" Margin="0,0,0,12"/>
+                                    <Border Style="{StaticResource InsetSectionStyle}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="145"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                            <TextBlock Text="Evidence reference" Style="{StaticResource MetadataStyle}"/><TextBlock Grid.Column="1" Text="{Binding RawEvidenceReferenceId}" FontFamily="Cascadia Mono, Consolas" FontSize="11"/>
+                                            <TextBlock Grid.Row="1" Text="Source module" Style="{StaticResource MetadataStyle}" Margin="0,7,0,0"/><TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding RawSourceModule}" Margin="0,7,0,0"/>
+                                            <TextBlock Grid.Row="2" Text="Evidence kind" Style="{StaticResource MetadataStyle}" Margin="0,7,0,0"/><TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RawEvidenceKind}" Margin="0,7,0,0"/>
+                                            <TextBlock Grid.Row="3" Text="Captured" Style="{StaticResource MetadataStyle}" Margin="0,7,0,0"/><TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding RawCapturedTimestamp}" Margin="0,7,0,0"/>
+                                            <TextBlock Grid.Row="4" Text="Command" Style="{StaticResource MetadataStyle}" Margin="0,7,0,0"/><TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedCommand}" FontFamily="Cascadia Mono, Consolas" FontSize="11" Margin="0,7,0,0"/>
+                                        </Grid>
+                                    </Border>
+                                    <TextBlock Text="Sanitized raw snapshot" Style="{StaticResource SectionHeadingStyle}" Margin="0,14,0,7"/>
+                                    <TextBox Text="{Binding RawSnapshot, Mode=OneWay}" IsReadOnly="True" Style="{StaticResource ReadOnlyTechnicalTextBoxStyle}" MinHeight="150" MaxHeight="250" AcceptsReturn="True" AutomationProperties.Name="Sanitized raw evidence snapshot"/>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+                    </TabControl>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource PanelStyle}" Padding="17" MinHeight="430">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,15">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <Border Width="30" Height="30" CornerRadius="5" Background="{StaticResource AccentSoftBrush}"><TextBlock Text="?" Foreground="{StaticResource AccentBrush}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+                                <StackPanel Grid.Column="1" Margin="9,0,0,0"><TextBlock Text="Why this layer matters" FontSize="16" FontWeight="SemiBold"/><TextBlock Text="External technician learning content" Style="{StaticResource MetadataStyle}" Margin="0,2,0,0"/></StackPanel>
+                            </Grid>
+                            <Border Style="{StaticResource InsetSectionStyle}"><StackPanel><TextBlock Text="Concept" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding Learning.Concept}"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" Margin="0,8,0,0"><StackPanel><TextBlock Text="Purpose" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding Learning.Purpose}"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" Margin="0,8,0,0"><StackPanel><TextBlock Text="Command" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding Learning.Command}" FontFamily="Cascadia Mono, Consolas" FontSize="11"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" Margin="0,8,0,0"><StackPanel><TextBlock Text="Important parameters" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding Learning.ImportantParameters}"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" Margin="0,8,0,0"><StackPanel><TextBlock Text="Expected result" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding Learning.ExpectedResult}"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" BorderBrush="#D8B56A" Background="#FFFAED" Margin="0,8,0,0"><StackPanel><TextBlock Text="Failure interpretation" Style="{StaticResource SectionHeadingStyle}" Foreground="{StaticResource AttentionBrush}"/><TextBlock Text="{Binding Learning.FailureInterpretation}"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" Margin="0,8,0,0"><StackPanel><TextBlock Text="Reasoning" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding Learning.Reasoning}"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" BorderBrush="#D8B56A" Margin="0,8,0,0"><StackPanel><TextBlock Text="Common mistake" Style="{StaticResource SectionHeadingStyle}" Foreground="{StaticResource AttentionBrush}"/><TextBlock Text="{Binding Learning.CommonMistake}"/></StackPanel></Border>
+                            <Border Style="{StaticResource InsetSectionStyle}" Margin="0,8,0,0"><StackPanel><TextBlock Text="Next concept" Style="{StaticResource SectionHeadingStyle}"/><TextBlock Text="{Binding Learning.NextConcept}"/></StackPanel></Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

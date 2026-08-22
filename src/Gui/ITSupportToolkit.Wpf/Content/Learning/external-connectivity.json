@@ -1,0 +1,11 @@
+{
+  "concept": "External connectivity tests a specific destination, protocol, port, and moment in time.",
+  "purpose": "Distinguish local-network evidence from a scoped off-link connection attempt.",
+  "command": "TCP connect demonstration to 198.51.100.10:443 with 3000 ms timeout",
+  "importantParameters": "The literal documentation address avoids DNS dependency. Port 443 selects one service endpoint. The timeout bounds waiting.",
+  "expectedResult": "A connection indicates that the selected TCP endpoint accepted a connection at that time.",
+  "failureInterpretation": "A failure may involve routing, filtering, destination policy, or service availability; it does not establish a global Internet condition.",
+  "reasoning": "Protocol-specific evidence must remain scoped and be compared with lower-layer evidence.",
+  "commonMistake": "Calling one successful TCP connection proof that the Internet is healthy.",
+  "nextConcept": "Routing, firewalls, transport protocols, and service health."
+}

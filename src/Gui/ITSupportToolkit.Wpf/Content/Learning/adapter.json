@@ -1,0 +1,11 @@
+{
+  "concept": "A network adapter is the Windows interface that connects a computer to Ethernet, Wi-Fi, or another network medium.",
+  "purpose": "Observe whether Windows detects each adapter and what link state Windows currently reports.",
+  "command": "Get-NetAdapter -IncludeHidden -ErrorAction Stop",
+  "importantParameters": "-IncludeHidden includes adapters Windows normally omits. -ErrorAction Stop makes collection errors explicit.",
+  "expectedResult": "Windows returns adapter identity, type, status, and interface information. Status Up is link evidence only.",
+  "failureInterpretation": "Missing or disabled adapter evidence requires collection or physical-link investigation; it does not establish Internet failure.",
+  "reasoning": "Adapter evidence is collected before IP, gateway, or DNS evidence because higher layers depend on an available interface.",
+  "commonMistake": "Treating Status Up as proof that IP configuration and Internet access are healthy.",
+  "nextConcept": "InterfaceIndex correlation and IPv4 configuration."
+}

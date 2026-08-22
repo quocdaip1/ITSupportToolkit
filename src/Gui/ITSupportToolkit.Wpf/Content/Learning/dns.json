@@ -1,0 +1,11 @@
+{
+  "concept": "DNS resolves names into records such as IPv4 A addresses through resolver and server paths.",
+  "purpose": "Compare structured resolver evidence without confusing name resolution with general connectivity.",
+  "command": "Resolve-DnsName -Name example.com -Type A -ErrorAction Stop",
+  "importantParameters": "-Name selects the documentation domain. -Type A requests IPv4 records. -ErrorAction Stop preserves errors.",
+  "expectedResult": "A successful answer contains structured DNS records and a final address set.",
+  "failureInterpretation": "No confirmed answer can indicate name error, timeout, policy, or another scoped condition; it does not automatically prove a DNS server is down.",
+  "reasoning": "DNS evidence is interpreted after lower network layers while preserving default and direct query distinctions.",
+  "commonMistake": "Flushing or changing DNS before collecting resolver and configured-server evidence.",
+  "nextConcept": "Recursive resolution, authoritative DNS, caching, CNAME chains, and TTL."
+}
