@@ -1,0 +1,32 @@
+# Runtime configuration
+config/*.json
+!config/*.example.json
+
+# Runtime evidence
+logs/
+output/
+reports/
+captures/
+*.log
+
+# Local environment / secrets
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+*.p12
+secrets/
+credentials/
+
+# Build output
+bin/
+obj/
+
+# IDE/local artifacts
+.vscode/
+.idea/
+
+# OS artifacts
+Thumbs.db
+Desktop.ini

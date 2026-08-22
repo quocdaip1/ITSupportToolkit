@@ -1,0 +1,1 @@
+function New-DNSModuleResult { param([datetime]$StartedAt,[datetime]$EndedAt,[string]$ExecutionStatus,[object]$Data,[object[]]$Errors=@(),[string[]]$RawEvidenceReferences=@(),[object]$Traffic=$null) New-V06ModuleResult 'network.dns-inspection' '0.5' 'DNS Inspection' $StartedAt $EndedAt $ExecutionStatus $Data $Errors $RawEvidenceReferences $Traffic }

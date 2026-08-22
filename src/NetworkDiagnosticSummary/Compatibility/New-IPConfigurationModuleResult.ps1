@@ -1,0 +1,1 @@
+function New-IPConfigurationModuleResult { param([datetime]$StartedAt,[datetime]$EndedAt,[string]$ExecutionStatus,[object]$Data,[object[]]$Errors=@(),[string[]]$RawEvidenceReferences=@()) New-V06ModuleResult 'network.ip-configuration-inspection' '0.2' 'IP Configuration Inspection' $StartedAt $EndedAt $ExecutionStatus $Data $Errors $RawEvidenceReferences }

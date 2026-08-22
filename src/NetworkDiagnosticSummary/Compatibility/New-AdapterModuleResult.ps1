@@ -1,0 +1,5 @@
+function New-V06ModuleResult {
+    param([string]$ModuleId,[string]$ModuleVersion,[string]$DisplayName,[datetime]$StartedAt,[datetime]$EndedAt,[string]$ExecutionStatus,[object]$Data,[object[]]$Errors=@(),[string[]]$RawEvidenceReferences=@(),[object]$Traffic=$null)
+    [PSCustomObject]@{ModuleId=$ModuleId;ModuleVersion=$ModuleVersion;ContractVersion='0.6.0';DisplayName=$DisplayName;StartedAt=$StartedAt;EndedAt=$EndedAt;DurationMilliseconds=[Math]::Max(0,[int64]($EndedAt-$StartedAt).TotalMilliseconds);ExecutionStatus=$ExecutionStatus;EvidenceAvailable=($null -ne $Data);Errors=@($Errors);RawEvidenceReferences=@($RawEvidenceReferences);Traffic=$Traffic;Data=$Data}
+}
+function New-AdapterModuleResult { param([datetime]$StartedAt,[datetime]$EndedAt,[string]$ExecutionStatus,[object]$Data,[object[]]$Errors=@(),[string[]]$RawEvidenceReferences=@()) New-V06ModuleResult 'network.adapter-inspection' '0.1' 'Network Adapter Inspection' $StartedAt $EndedAt $ExecutionStatus $Data $Errors $RawEvidenceReferences }

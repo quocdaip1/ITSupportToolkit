@@ -1,0 +1,13 @@
+{
+  "Version": "0.5",
+  "Queries": [
+    {
+      "Enabled": false,
+      "Name": "example.invalid",
+      "QueryType": "A",
+      "RunDefaultResolver": true,
+      "TestConfiguredDnsServers": true,
+      "Description": "Disabled documentation example"
+    }
+  ]
+}
