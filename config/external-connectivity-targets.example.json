@@ -1,0 +1,13 @@
+{
+  "IcmpAttempts": 3,
+  "TcpTimeoutMilliseconds": 3000,
+  "Targets": [
+    {
+      "Enabled": false,
+      "IPAddress": "203.0.113.10",
+      "ICMPEnabled": true,
+      "TcpPorts": [443],
+      "Description": "Documentation example - replace with an approved target"
+    }
+  ]
+}

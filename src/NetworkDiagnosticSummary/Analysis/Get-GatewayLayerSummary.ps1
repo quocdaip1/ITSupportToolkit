@@ -1,0 +1,7 @@
+function Get-GatewayLayerSummary {
+    [CmdletBinding()] param([Parameter(Mandatory)][object]$ModuleResult)
+    if($ModuleResult.ExecutionStatus-eq'NOT_EXECUTED'){return New-LayerSummary GATEWAY 'Gateway' NOT_TESTED NOT_EXECUTED NONE 'Gateway testing was not executed.'}
+    $analyses=@($ModuleResult.Data.Analyses);$confirmed=@($analyses|Where-Object{$_.IcmpSummary.SuccessCount-gt0});$notConfirmed=@($analyses|Where-Object{$_.IcmpSummary.SuccessCount-eq0})
+    if(-not$analyses.Count){$state=if($ModuleResult.ExecutionStatus-eq'ERROR'){'EVIDENCE_UNAVAILABLE'}else{'NOT_TESTED'}}elseif($confirmed.Count-and$notConfirmed.Count){$state='DISCREPANCY_OBSERVED'}elseif($confirmed.Count){$state='EVIDENCE_CONFIRMED'}else{$state='TESTED_NOT_CONFIRMED'}
+    New-LayerSummary GATEWAY 'Gateway' $state $ModuleResult.ExecutionStatus $(if($state-eq'EVIDENCE_CONFIRMED'){'NONE'}else{'REVIEW'}) $(if($confirmed.Count){"$($confirmed.Count) gateway target(s) returned ICMP evidence."}elseif($analyses.Count){'Gateway ICMP confirmation was not observed.'}else{'No usable gateway target was tested.'}) $analyses @() 'Gateway ICMP and neighbor evidence remain target-specific.' @('The confirmed targets returned ICMP at the tested time.') @('A nonreply proves the gateway is unavailable.','A reply proves external connectivity.') @('Review local subnet, gateway path, ICMP policy, and mixed target evidence.') $ModuleResult.RawEvidenceReferences $ModuleResult.Errors
+}
